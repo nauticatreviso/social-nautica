@@ -97,8 +97,8 @@ def main():
     ap.add_argument("--dry-run", action="store_true", help="mostra cosa farebbe, senza pubblicare")
     args = ap.parse_args()
 
-    token = os.environ.get("FB_PAGE_TOKEN")
-    page_id = os.environ.get("FB_PAGE_ID")
+    token = (os.environ.get("FB_PAGE_TOKEN") or "").strip()
+    page_id = (os.environ.get("FB_PAGE_ID") or "").strip()
     if not args.dry_run and not (token and page_id):
         sys.exit("Mancano FB_PAGE_TOKEN e/o FB_PAGE_ID")
 

@@ -465,10 +465,9 @@
     "alle": "2026-11-27T14:50:11.377494+01:00"
   },
   "raja-acropora-verde-20261128": {
-    "status": "errore_bloccato",
-    "errore": "Token non valido: HTTP 400 su /17841404468831152: {\"error\":{\"message\":\"Invalid OAuth access token - Cannot parse access token\",\"code\":190,\"type\":\"OAuthException\",\"fbtrace_id\":\"AYmWKOscqw47DRoSQ3YUKcH\"}}",
-    "tentativi": 5,
-    "ultimo_tentativo": "2026-11-28T17:56:33.628766+01:00",
-    "motivo": "Bloccato dopo 5 tentativi falliti"
+    "status": "errore",
+    "errore": "Token aggiornato — in attesa di nuovo tentativo",
+    "tentativi": 0,
+    "ultimo_tentativo": "2026-11-28T17:56:33.628766+01:00"
   }
 }

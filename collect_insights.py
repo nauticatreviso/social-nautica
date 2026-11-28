@@ -190,8 +190,8 @@ def collect_fb(token):
 
 
 def main():
-    ig_token = os.environ.get("IG_TOKEN", "")
-    fb_token = os.environ.get("FB_PAGE_TOKEN", "")
+    ig_token = os.environ.get("IG_TOKEN", "").strip()
+    fb_token = os.environ.get("FB_PAGE_TOKEN", "").strip()
 
     # Carica dati precedenti se esistono
     existing = load(OUTPUT)

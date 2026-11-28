@@ -111,8 +111,8 @@ def main():
     ap.add_argument("--dry-run", action="store_true", help="mostra cosa farebbe, senza pubblicare")
     args = ap.parse_args()
 
-    token = os.environ.get("IG_TOKEN")
-    uid = os.environ.get("IG_USER_ID")
+    token = (os.environ.get("IG_TOKEN") or "").strip()
+    uid = (os.environ.get("IG_USER_ID") or "").strip()
     if not args.dry_run and not (token and uid):
         sys.exit("Mancano IG_TOKEN e/o IG_USER_ID")
 
