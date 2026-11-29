@@ -1,0 +1,8 @@
+# Video sorgenti e lavorazione
+media/cena-natale-video/
+*.MOV
+*.mov
+
+# File temporanei
+*.tmp
+.DS_Store
