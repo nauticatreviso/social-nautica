@@ -1528,5 +1528,20 @@
     ],
     "approved": true,
     "note": "Cena di Natale — tutte le 18 foto su Facebook"
+  },
+  {
+    "id": "cena-natale-reel-20261130",
+    "num": 106,
+    "when": "2026-11-30T19:00",
+    "caption": "La cena di Natale di Nautica Treviso in 90 secondi 🎄🕺\n\nQuando un gruppo di subacquei si ritrova fuori dall'acqua... succede questo 😂\n\nGrazie a tutti per una serata fantastica. Siete voi che rendete questo gruppo speciale 💙\n\n#NauticaTreviso #NauticaTrevisoDiving #CenaDiNatale #Natale #Community #DivingFamily #Treviso #Subacquea #Amici #FineAnno #Reel",
+    "media": "media/cena-natale-reel.mp4",
+    "type": "video",
+    "platforms": [
+      "instagram",
+      "facebook"
+    ],
+    "approved": false,
+    "originalFile": "cena.mp4",
+    "note": "Reel cena di Natale — montaggio 10 clip ballo, 1:37, formato verticale 9:16"
   }
 ]
