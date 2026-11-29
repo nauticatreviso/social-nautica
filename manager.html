@@ -941,7 +941,7 @@ async function loadCalendar() {
     const _driveIdCount = {};
     const _origFileCount = {};
     posts.forEach(p => {
-      if (p.media) {
+      if (p.media && !Array.isArray(p.media)) {
         _mediaCount[p.media] = (_mediaCount[p.media] || 0) + 1;
       }
       if (p.driveId) {
@@ -986,7 +986,7 @@ async function loadCalendar() {
 
       // Duplicate badge — controlla media path, driveId e nome file originale
       const origKey = post.originalFile ? post.originalFile.toLowerCase().trim() : '';
-      const isDuplicate = (post.media && _mediaCount[post.media] > 1) ||
+      const isDuplicate = (post.media && !Array.isArray(post.media) && _mediaCount[post.media] > 1) ||
                           (post.driveId && _driveIdCount[post.driveId] > 1) ||
                           (origKey && _origFileCount[origKey] > 1);
       const dupBadge = isDuplicate
@@ -1007,7 +1007,8 @@ async function loadCalendar() {
         const errLabel = isImage ? "thumbError(this,'📷','foto non caricata')" : "thumbError(this,'🎬','anteprima non disponibile')";
         thumb = `<img class="post-thumb" src="${thumbDataUri}" alt="" loading="lazy" onerror="${errLabel}">`;
       } else if (isImage) {
-        const imgUrl = `https://raw.githubusercontent.com/${CONFIG.repo}/main/${post.media}`;
+        const firstMedia = Array.isArray(post.media) ? post.media[0] : post.media;
+        const imgUrl = `https://raw.githubusercontent.com/${CONFIG.repo}/main/${firstMedia}`;
         thumb = `<img class="post-thumb" src="${imgUrl}" alt="" loading="lazy" onerror="thumbError(this,'📷','foto non caricata')">`;
       } else if (isVideo) {
         const [_o, _r] = CONFIG.repo.split('/');
@@ -1021,7 +1022,9 @@ async function loadCalendar() {
       const captionPreview = (post.caption || '').replace(/\n/g, ' ').substring(0, 120);
 
       // Nome file media — mostra il nome originale Drive se disponibile
-      const mediaFileName = post.originalFile || (post.media ? post.media.replace('media/', '') : '');
+      const mediaFileName = post.originalFile || (post.media
+        ? (Array.isArray(post.media) ? `${post.media.length} foto` : post.media.replace('media/', ''))
+        : '');
       const fileIcon = isVideo ? '🎬' : '📷';
 
       // Bottoni azione
@@ -1260,7 +1263,9 @@ async function editPost(postId) {
     editSelectedFile = null;
     document.getElementById('editFileInput').value = '';
     const mediaSection = document.getElementById('editMediaSection');
-    const currentFile = post.media ? post.media.replace('media/', '') : '';
+    const currentFile = post.media
+      ? (Array.isArray(post.media) ? `${post.media.length} foto (carousel)` : post.media.replace('media/', ''))
+      : '';
     const displayFile = post.originalFile || currentFile;
     const isVid = post.type === 'video' || post.type === 'reel';
     const driveBtn = (CONFIG.googleClientId && CONFIG.googleApiKey)
