@@ -77,27 +77,93 @@ def media_url(media):
     return f"https://raw.githubusercontent.com/{repo}/{branch}/{quote(media)}"
 
 
+def wait_for_container(container_id, token):
+    """Attende che Instagram elabori un container (immagine o video)."""
+    for _ in range(40):
+        status = api("GET", container_id, {"fields": "status_code", "access_token": token})
+        code = status.get("status_code")
+        if code == "FINISHED":
+            return
+        if code in ("ERROR", "EXPIRED"):
+            raise RuntimeError(f"Elaborazione fallita: {status}")
+        time.sleep(10)
+    raise RuntimeError("Timeout: Instagram non ha finito di elaborare il file")
+
+
+def resolve_carousel_media(post):
+    """Risolve la lista media per un carosello.
+    Supporta sia media come lista che come stringa con pattern -1.jpg, -2.jpg..."""
+    media = post["media"]
+    if isinstance(media, list):
+        return media
+    # Formato legacy: media e' una stringa base (es. "media/file-1.jpg")
+    # Cerca file con suffisso -1, -2, -3... nella stessa directory
+    import re
+    m = re.match(r'^(.+)-1(\.\w+)$', media)
+    if not m:
+        return [media]  # singolo file, trattalo come carosello di 1
+    base, ext = m.group(1), m.group(2)
+    files = [media]
+    for i in range(2, 20):
+        candidate = f"{base}-{i}{ext}"
+        files.append(candidate)
+    return files
+
+
+def publish_carousel(post, token, uid):
+    """Pubblica un carosello su Instagram (max 10 immagini/video)."""
+    media_list = resolve_carousel_media(post)
+    if len(media_list) < 2:
+        raise RuntimeError("Un carosello richiede almeno 2 media")
+    if len(media_list) > 10:
+        raise RuntimeError("Un carosello puo' avere massimo 10 media")
+
+    # 1. Crea container per ogni singolo media (is_carousel_item=true)
+    children_ids = []
+    for m in media_list:
+        url = media_url(m)
+        params = {"is_carousel_item": "true", "access_token": token}
+        if m.lower().endswith((".mp4", ".mov")):
+            params.update(media_type="VIDEO", video_url=url)
+        else:
+            params["image_url"] = url
+        child = api("POST", f"{uid}/media", params)["id"]
+        wait_for_container(child, token)
+        children_ids.append(child)
+        print(f"  [CAROUSEL] child container {child} pronto")
+
+    # 2. Crea il container carosello
+    carousel_params = {
+        "media_type": "CAROUSEL",
+        "caption": post["caption"],
+        "children": ",".join(children_ids),
+        "access_token": token,
+    }
+    carousel_container = api("POST", f"{uid}/media", carousel_params)["id"]
+    wait_for_container(carousel_container, token)
+    print(f"  [CAROUSEL] container carosello {carousel_container} pronto")
+
+    # 3. Pubblica
+    return api("POST", f"{uid}/media_publish",
+               {"creation_id": carousel_container, "access_token": token})["id"]
+
+
 def publish(post, token, uid):
+    post_type = post.get("type", "image")
+
+    # Carosello: media e' una lista
+    if post_type == "carousel":
+        return publish_carousel(post, token, uid)
+
     params = {"caption": post["caption"], "access_token": token}
     url = media_url(post["media"])
-    if post.get("type", "image") == "video":
+    if post_type == "video":
         params.update(media_type="REELS", video_url=url)
     else:
         params["image_url"] = url
 
     container = api("POST", f"{uid}/media", params)["id"]
-
-    # attende che Instagram elabori il file (i video richiedono piu' tempo)
-    for _ in range(40):
-        status = api("GET", container, {"fields": "status_code", "access_token": token})
-        code = status.get("status_code")
-        if code == "FINISHED":
-            break
-        if code in ("ERROR", "EXPIRED"):
-            raise RuntimeError(f"Elaborazione fallita: {status}")
-        time.sleep(10)
-    else:
-        raise RuntimeError("Timeout: Instagram non ha finito di elaborare il file")
+    wait_for_container(container, token)
 
     return api("POST", f"{uid}/media_publish", {"creation_id": container, "access_token": token})["id"]
 
@@ -188,7 +254,12 @@ def main():
             state[pid] = {"status": "saltato", "motivo": "troppo in ritardo", "controllato": now.isoformat()}
             print(f"[{pid}] SALTATO: previsto {post['when']}, oltre {MAX_LATE} di ritardo")
         elif args.dry_run:
-            print(f"[{pid}] DA PUBBLICARE ({post.get('type', 'image')}): {media_url(post['media'])}")
+            ptype = post.get('type', 'image')
+            if ptype == "carousel":
+                ml = resolve_carousel_media(post)
+                print(f"[{pid}] DA PUBBLICARE (carousel, {len(ml)} media): {media_url(ml[0])} ...")
+            else:
+                print(f"[{pid}] DA PUBBLICARE ({ptype}): {media_url(post['media'])}")
             continue
         else:
             retry_count = state.get(pid, {}).get("tentativi", 0)

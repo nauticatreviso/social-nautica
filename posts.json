@@ -1449,5 +1449,77 @@
     ],
     "approved": true,
     "originalFile": "RESCUE.jpeg"
+  },
+  {
+    "id": "cena-natale-carosello1-20261129",
+    "num": 103,
+    "when": "2026-11-29T18:30",
+    "caption": "Cena di Natale Nautica Treviso 🎄\n\nCome ogni anno ci ritroviamo alla fine della stagione per festeggiare con tanti dei nostri amici.\n\nBella serata, clima cordiale e tanti sorrisi 😊\n\nGrazie a tutti quelli che c'erano — e a chi non c'era: l'anno prossimo non avete scuse! 💙\n\n#NauticaTreviso #NauticaTrevisoDiving #CenaDiNatale #Natale #Community #Amici #DivingFamily #Treviso #Subacquea #FineAnno",
+    "media": [
+      "media/cena-natale/IMG_6307.jpg",
+      "media/cena-natale/IMG_6308.jpg",
+      "media/cena-natale/IMG_6311.jpg",
+      "media/cena-natale/IMG_6313.jpg",
+      "media/cena-natale/IMG_6315.jpg",
+      "media/cena-natale/IMG_6317.jpg",
+      "media/cena-natale/IMG_6319.jpg",
+      "media/cena-natale/IMG_6322.jpg",
+      "media/cena-natale/IMG_6326.jpg"
+    ],
+    "type": "carousel",
+    "platforms": ["instagram"],
+    "approved": true,
+    "note": "Carosello 1/2 cena di Natale — 9 foto"
+  },
+  {
+    "id": "cena-natale-carosello2-20261130",
+    "num": 104,
+    "when": "2026-11-30T12:30",
+    "caption": "Cena di Natale Nautica Treviso — parte 2 🎄🤿\n\nAltri scatti dalla nostra serata. Perché le foto non sono mai abbastanza quando ci si diverte!\n\nNautica Treviso non è solo immersioni e corsi — è un gruppo di persone che condivide passioni, risate e momenti come questo.\n\nCi vediamo sott'acqua 💙\n\n#NauticaTreviso #NauticaTrevisoDiving #CenaDiNatale #Natale #Community #Amici #DivingFamily #Treviso #Subacquea #FineAnno",
+    "media": [
+      "media/cena-natale/IMG_6328.jpg",
+      "media/cena-natale/IMG_6330.jpg",
+      "media/cena-natale/IMG_6332.jpg",
+      "media/cena-natale/IMG_6334.jpg",
+      "media/cena-natale/IMG_6335.jpg",
+      "media/cena-natale/IMG_6336.jpg",
+      "media/cena-natale/IMG_6337.jpg",
+      "media/cena-natale/IMG_6338.jpg",
+      "media/cena-natale/IMG_6344.jpg"
+    ],
+    "type": "carousel",
+    "platforms": ["instagram"],
+    "approved": true,
+    "note": "Carosello 2/2 cena di Natale — 9 foto"
+  },
+  {
+    "id": "cena-natale-facebook-20261129",
+    "num": 105,
+    "when": "2026-11-29T18:30",
+    "caption": "Cena di Natale Nautica Treviso 🎄\n\nCome ogni anno ci ritroviamo alla fine della stagione per festeggiare con tanti dei nostri amici.\n\nBella serata, clima cordiale e tanti sorrisi 😊\n\nGrazie a tutti quelli che c'erano — e a chi non c'era: l'anno prossimo non avete scuse! 💙",
+    "media": [
+      "media/cena-natale/IMG_6307.jpg",
+      "media/cena-natale/IMG_6308.jpg",
+      "media/cena-natale/IMG_6311.jpg",
+      "media/cena-natale/IMG_6313.jpg",
+      "media/cena-natale/IMG_6315.jpg",
+      "media/cena-natale/IMG_6317.jpg",
+      "media/cena-natale/IMG_6319.jpg",
+      "media/cena-natale/IMG_6322.jpg",
+      "media/cena-natale/IMG_6326.jpg",
+      "media/cena-natale/IMG_6328.jpg",
+      "media/cena-natale/IMG_6330.jpg",
+      "media/cena-natale/IMG_6332.jpg",
+      "media/cena-natale/IMG_6334.jpg",
+      "media/cena-natale/IMG_6335.jpg",
+      "media/cena-natale/IMG_6336.jpg",
+      "media/cena-natale/IMG_6337.jpg",
+      "media/cena-natale/IMG_6338.jpg",
+      "media/cena-natale/IMG_6344.jpg"
+    ],
+    "type": "carousel",
+    "platforms": ["facebook"],
+    "approved": true,
+    "note": "Cena di Natale — tutte le 18 foto su Facebook"
   }
 ]

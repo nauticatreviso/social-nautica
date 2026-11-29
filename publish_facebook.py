@@ -77,9 +77,56 @@ def media_url(media):
     return f"https://raw.githubusercontent.com/{repo}/{branch}/{quote(media)}"
 
 
+def resolve_carousel_media(post):
+    """Risolve la lista media per un carosello/multi-foto.
+    Supporta sia media come lista che come stringa con pattern -1.jpg, -2.jpg..."""
+    import re
+    media = post["media"]
+    if isinstance(media, list):
+        return media
+    m = re.match(r'^(.+)-1(\.\w+)$', media)
+    if not m:
+        return [media]
+    base, ext = m.group(1), m.group(2)
+    files = [media]
+    for i in range(2, 20):
+        files.append(f"{base}-{i}{ext}")
+    return files
+
+
+def publish_multi_photo(post, token, page_id):
+    """Pubblica un post Facebook con piu' foto (carosello)."""
+    media_list = resolve_carousel_media(post)
+    if len(media_list) < 2:
+        raise RuntimeError("Un post multi-foto richiede almeno 2 media")
+
+    # 1. Carica ogni foto come non pubblicata
+    photo_ids = []
+    for m in media_list:
+        url = media_url(m)
+        res = api_post("graph.facebook.com", f"{page_id}/photos",
+                       {"url": url, "published": "false", "access_token": token})
+        photo_id = res["id"]
+        photo_ids.append(photo_id)
+        print(f"  [FB MULTI] foto {photo_id} caricata")
+
+    # 2. Crea il post con tutte le foto allegate
+    params = {"message": post["caption"], "access_token": token}
+    for i, pid in enumerate(photo_ids):
+        params[f"attached_media[{i}]"] = json.dumps({"media_fbid": pid})
+    res = api_post("graph.facebook.com", f"{page_id}/feed", params)
+    return res["id"]
+
+
 def publish(post, token, page_id):
+    post_type = post.get("type", "image")
+
+    # Multi-foto / carosello
+    if post_type == "carousel":
+        return publish_multi_photo(post, token, page_id)
+
     url = media_url(post["media"])
-    if post.get("type", "image") == "video":
+    if post_type == "video":
         res = api_post("graph-video.facebook.com", f"{page_id}/videos",
                        {"file_url": url, "description": post["caption"], "access_token": token})
     else:
@@ -169,7 +216,12 @@ def main():
             state[pid] = {"status": "saltato", "motivo": "troppo in ritardo", "controllato": now.isoformat()}
             print(f"[{pid}] SALTATO: previsto {post['when']}, oltre {MAX_LATE} di ritardo")
         elif args.dry_run:
-            print(f"[{pid}] DA PUBBLICARE su Facebook ({post.get('type', 'image')}): {media_url(post['media'])}")
+            ptype = post.get('type', 'image')
+            if ptype == "carousel":
+                ml = resolve_carousel_media(post)
+                print(f"[{pid}] DA PUBBLICARE su Facebook (multi-foto, {len(ml)} media): {media_url(ml[0])} ...")
+            else:
+                print(f"[{pid}] DA PUBBLICARE su Facebook ({ptype}): {media_url(post['media'])}")
             continue
         else:
             retry_count = state.get(pid, {}).get("tentativi", 0)
