@@ -153,12 +153,13 @@
   },
   {
     "post_id": "cena-natale-carosello1-20261129",
-    "likes": 0,
+    "likes": 21,
     "comments": 0,
     "reach": 0,
     "shares_fb": 0,
     "impressions_ig": 0,
     "ig": {
+      "likes": 21,
       "timestamp": "2026-11-29T17:55:27+0000",
       "media_type": "CAROUSEL_ALBUM"
     },
@@ -166,13 +167,15 @@
   },
   {
     "post_id": "cena-natale-facebook-20261129",
-    "likes": 0,
+    "likes": 1,
     "comments": 0,
     "reach": 0,
     "shares_fb": 0,
     "impressions_ig": 0,
     "ig": null,
-    "fb": {}
+    "fb": {
+      "likes": 1
+    }
   },
   {
     "post_id": "owd-allieva-20261022",
