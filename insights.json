@@ -167,13 +167,13 @@
   },
   {
     "post_id": "cena-natale-carosello2-20261130",
-    "likes": 29,
+    "likes": 34,
     "comments": 0,
     "reach": 0,
     "shares_fb": 0,
     "impressions_ig": 0,
     "ig": {
-      "likes": 29,
+      "likes": 34,
       "timestamp": "2026-11-30T13:52:12+0000",
       "media_type": "CAROUSEL_ALBUM"
     },
@@ -190,6 +190,19 @@
     "fb": {
       "likes": 1
     }
+  },
+  {
+    "post_id": "cena-natale-reel-20261130",
+    "likes": 0,
+    "comments": 0,
+    "reach": 0,
+    "shares_fb": 0,
+    "impressions_ig": 0,
+    "ig": {
+      "timestamp": "2026-11-30T19:50:47+0000",
+      "media_type": "VIDEO"
+    },
+    "fb": {}
   },
   {
     "post_id": "owd-allieva-20261022",
@@ -558,13 +571,13 @@
   },
   {
     "post_id": "raja-cleaner-shrimp-20261130",
-    "likes": 9,
+    "likes": 12,
     "comments": 0,
     "reach": 0,
     "shares_fb": 0,
     "impressions_ig": 0,
     "ig": {
-      "likes": 9,
+      "likes": 12,
       "timestamp": "2026-11-30T13:51:23+0000",
       "media_type": "VIDEO"
     },
@@ -1060,13 +1073,13 @@
   },
   {
     "post_id": "raja-pesce-foglia-20261129",
-    "likes": 17,
+    "likes": 18,
     "comments": 0,
     "reach": 0,
     "shares_fb": 0,
     "impressions_ig": 0,
     "ig": {
-      "likes": 17,
+      "likes": 18,
       "timestamp": "2026-11-29T13:35:04+0000",
       "media_type": "VIDEO"
     },
