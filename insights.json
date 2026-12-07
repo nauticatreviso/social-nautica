@@ -284,13 +284,13 @@
   },
   {
     "post_id": "oxy-provider-chiusura-20261117",
-    "likes": 35,
+    "likes": 36,
     "comments": 0,
     "reach": 0,
     "shares_fb": 0,
     "impressions_ig": 0,
     "ig": {
-      "likes": 33,
+      "likes": 34,
       "timestamp": "2026-11-17T19:48:57+0000",
       "media_type": "IMAGE"
     },
@@ -387,13 +387,13 @@
   },
   {
     "post_id": "post-20261122-1830",
-    "likes": 42,
+    "likes": 43,
     "comments": 0,
     "reach": 0,
     "shares_fb": 0,
     "impressions_ig": 0,
     "ig": {
-      "likes": 40,
+      "likes": 41,
       "timestamp": "2026-11-22T17:47:41+0000",
       "media_type": "IMAGE"
     },
@@ -502,12 +502,13 @@
   },
   {
     "post_id": "raja-barracuda-ravvicinati-20261207",
-    "likes": 0,
+    "likes": 10,
     "comments": 0,
     "reach": 0,
     "shares_fb": 0,
     "impressions_ig": 0,
     "ig": {
+      "likes": 10,
       "timestamp": "2026-12-07T13:51:36+0000",
       "media_type": "VIDEO"
     },
