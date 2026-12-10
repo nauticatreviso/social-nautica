@@ -1509,14 +1509,24 @@
     "fb": null
   },
   {
+    "post_id": "rescue-buddy-check-20261210",
+    "likes": 0,
+    "comments": 0,
+    "reach": 0,
+    "shares_fb": 0,
+    "impressions_ig": 0,
+    "ig": null,
+    "fb": {}
+  },
+  {
     "post_id": "rescue-gruppo-finale-20261208",
-    "likes": 40,
+    "likes": 41,
     "comments": 0,
     "reach": 0,
     "shares_fb": 0,
     "impressions_ig": 0,
     "ig": {
-      "likes": 39,
+      "likes": 40,
       "timestamp": "2026-12-08T19:49:57+0000",
       "media_type": "IMAGE"
     },
