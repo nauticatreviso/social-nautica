@@ -502,13 +502,13 @@
   },
   {
     "post_id": "raja-barracuda-ravvicinati-20261207",
-    "likes": 34,
+    "likes": 35,
     "comments": 0,
     "reach": 0,
     "shares_fb": 0,
     "impressions_ig": 0,
     "ig": {
-      "likes": 34,
+      "likes": 35,
       "timestamp": "2026-12-07T13:51:36+0000",
       "media_type": "VIDEO"
     },
@@ -1510,17 +1510,19 @@
   },
   {
     "post_id": "rescue-gruppo-finale-20261208",
-    "likes": 37,
+    "likes": 39,
     "comments": 0,
     "reach": 0,
     "shares_fb": 0,
     "impressions_ig": 0,
     "ig": {
-      "likes": 37,
+      "likes": 38,
       "timestamp": "2026-12-08T19:49:57+0000",
       "media_type": "IMAGE"
     },
-    "fb": {}
+    "fb": {
+      "likes": 1
+    }
   },
   {
     "post_id": "test-1",
