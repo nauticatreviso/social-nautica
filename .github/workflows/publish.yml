@@ -30,6 +30,11 @@ jobs:
             echo "Service Account non configurato, skip download"
           fi
 
+      - name: Installa ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+
       - name: Converti video orizzontali in formato Reel verticale
         run: python3 convert_videos.py
 
