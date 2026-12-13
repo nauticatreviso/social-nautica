@@ -1520,13 +1520,13 @@
   },
   {
     "post_id": "rescue-gruppo-finale-20261208",
-    "likes": 47,
+    "likes": 48,
     "comments": 0,
     "reach": 0,
     "shares_fb": 0,
     "impressions_ig": 0,
     "ig": {
-      "likes": 46,
+      "likes": 47,
       "timestamp": "2026-12-08T19:49:57+0000",
       "media_type": "IMAGE"
     },
@@ -1536,13 +1536,15 @@
   },
   {
     "post_id": "rescue-piattaforma-20261212",
-    "likes": 0,
+    "likes": 1,
     "comments": 0,
     "reach": 0,
     "shares_fb": 0,
     "impressions_ig": 0,
     "ig": null,
-    "fb": {}
+    "fb": {
+      "likes": 1
+    }
   },
   {
     "post_id": "test-1",
