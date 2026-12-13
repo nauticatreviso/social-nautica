@@ -533,15 +533,5 @@
     "status": "pubblicato",
     "media_id": "17924376639245125",
     "alle": "2026-12-08T20:49:40.336902+01:00"
-  },
-  "rescue-buddy-check-20261210": {
-    "status": "saltato",
-    "motivo": "troppo in ritardo",
-    "controllato": "2026-12-13T17:27:18.438460+01:00"
-  },
-  "rescue-piattaforma-20261212": {
-    "status": "saltato",
-    "motivo": "troppo in ritardo",
-    "controllato": "2026-12-13T17:27:18.438460+01:00"
   }
 }
