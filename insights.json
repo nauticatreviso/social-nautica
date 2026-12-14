@@ -206,6 +206,19 @@
     "fb": {}
   },
   {
+    "post_id": "dsd-bali-storia-20261214",
+    "likes": 0,
+    "comments": 0,
+    "reach": 0,
+    "shares_fb": 0,
+    "impressions_ig": 0,
+    "ig": {
+      "timestamp": "2026-12-14T13:52:52+0000",
+      "media_type": "CAROUSEL_ALBUM"
+    },
+    "fb": {}
+  },
+  {
     "post_id": "owd-allieva-20261022",
     "likes": 22,
     "comments": 1,
@@ -403,13 +416,13 @@
   },
   {
     "post_id": "post-20261214-1200",
-    "likes": 11,
+    "likes": 16,
     "comments": 0,
     "reach": 0,
     "shares_fb": 0,
     "impressions_ig": 0,
     "ig": {
-      "likes": 11,
+      "likes": 16,
       "timestamp": "2026-12-14T07:52:12+0000",
       "media_type": "IMAGE"
     },
@@ -1172,13 +1185,13 @@
   },
   {
     "post_id": "raja-polpo-detriti-20261204",
-    "likes": 19,
+    "likes": 20,
     "comments": 1,
     "reach": 0,
     "shares_fb": 0,
     "impressions_ig": 0,
     "ig": {
-      "likes": 19,
+      "likes": 20,
       "comments": 1,
       "timestamp": "2026-12-04T13:51:18+0000",
       "media_type": "VIDEO"
@@ -1524,13 +1537,13 @@
   },
   {
     "post_id": "rescue-buddy-check-20261210",
-    "likes": 33,
+    "likes": 34,
     "comments": 2,
     "reach": 0,
     "shares_fb": 0,
     "impressions_ig": 0,
     "ig": {
-      "likes": 32,
+      "likes": 33,
       "comments": 2,
       "timestamp": "2026-12-13T17:21:08+0000",
       "media_type": "IMAGE"
@@ -1563,8 +1576,7 @@
     "shares_fb": 0,
     "impressions_ig": 0,
     "ig": {
-      "timestamp": "2026-12-14T10:52:03+0000",
-      "media_type": "IMAGE"
+      "timestamp": "2026-12-14T11:51:47.895599+01:00"
     },
     "fb": {
       "likes": 1
