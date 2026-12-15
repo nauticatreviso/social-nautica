@@ -152,6 +152,19 @@
     }
   },
   {
+    "post_id": "bunaken-triangolo-coralli-20261215",
+    "likes": 0,
+    "comments": 0,
+    "reach": 0,
+    "shares_fb": 0,
+    "impressions_ig": 0,
+    "ig": {
+      "timestamp": "2026-12-15T19:23:28+0000",
+      "media_type": "VIDEO"
+    },
+    "fb": {}
+  },
+  {
     "post_id": "cena-natale-carosello1-20261129",
     "likes": 66,
     "comments": 0,
@@ -207,7 +220,7 @@
   },
   {
     "post_id": "dsd-bali-storia-20261214",
-    "likes": 31,
+    "likes": 32,
     "comments": 0,
     "reach": 0,
     "shares_fb": 0,
@@ -218,7 +231,7 @@
       "media_type": "CAROUSEL_ALBUM"
     },
     "fb": {
-      "likes": 1
+      "likes": 2
     }
   },
   {
@@ -1540,7 +1553,7 @@
   },
   {
     "post_id": "rescue-buddy-check-20261210",
-    "likes": 35,
+    "likes": 36,
     "comments": 2,
     "reach": 0,
     "shares_fb": 0,
@@ -1552,12 +1565,12 @@
       "media_type": "IMAGE"
     },
     "fb": {
-      "likes": 1
+      "likes": 2
     }
   },
   {
     "post_id": "rescue-gruppo-finale-20261208",
-    "likes": 48,
+    "likes": 49,
     "comments": 0,
     "reach": 0,
     "shares_fb": 0,
@@ -1568,12 +1581,12 @@
       "media_type": "IMAGE"
     },
     "fb": {
-      "likes": 1
+      "likes": 2
     }
   },
   {
     "post_id": "rescue-piattaforma-20261212",
-    "likes": 1,
+    "likes": 2,
     "comments": 0,
     "reach": 0,
     "shares_fb": 0,
@@ -1582,7 +1595,7 @@
       "timestamp": "2026-12-14T11:51:47.895599+01:00"
     },
     "fb": {
-      "likes": 1
+      "likes": 2
     }
   },
   {
