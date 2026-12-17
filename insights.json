@@ -237,17 +237,19 @@
   },
   {
     "post_id": "dsd-bali-underwater-20261217",
-    "likes": 9,
+    "likes": 12,
     "comments": 0,
     "reach": 0,
     "shares_fb": 0,
     "impressions_ig": 0,
     "ig": {
-      "likes": 9,
+      "likes": 11,
       "timestamp": "2026-12-17T17:32:59+0000",
       "media_type": "IMAGE"
     },
-    "fb": {}
+    "fb": {
+      "likes": 1
+    }
   },
   {
     "post_id": "owd-allieva-20261022",
@@ -1568,13 +1570,13 @@
   },
   {
     "post_id": "rescue-buddy-check-20261210",
-    "likes": 37,
+    "likes": 38,
     "comments": 2,
     "reach": 0,
     "shares_fb": 0,
     "impressions_ig": 0,
     "ig": {
-      "likes": 35,
+      "likes": 36,
       "comments": 2,
       "timestamp": "2026-12-13T17:21:08+0000",
       "media_type": "IMAGE"
