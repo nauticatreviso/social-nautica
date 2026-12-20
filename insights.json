@@ -235,7 +235,7 @@
   },
   {
     "post_id": "dsd-bali-briefing-20261220",
-    "likes": 12,
+    "likes": 13,
     "comments": 0,
     "reach": 0,
     "shares_fb": 0,
@@ -245,7 +245,9 @@
       "timestamp": "2026-12-20T12:35:06+0000",
       "media_type": "IMAGE"
     },
-    "fb": {}
+    "fb": {
+      "likes": 1
+    }
   },
   {
     "post_id": "dsd-bali-storia-20261214",
