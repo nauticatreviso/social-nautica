@@ -234,6 +234,19 @@
     "fb": {}
   },
   {
+    "post_id": "dsd-bali-briefing-20261220",
+    "likes": 0,
+    "comments": 0,
+    "reach": 0,
+    "shares_fb": 0,
+    "impressions_ig": 0,
+    "ig": {
+      "timestamp": "2026-12-20T12:35:06+0000",
+      "media_type": "IMAGE"
+    },
+    "fb": {}
+  },
+  {
     "post_id": "dsd-bali-storia-20261214",
     "likes": 34,
     "comments": 0,
@@ -463,13 +476,13 @@
   },
   {
     "post_id": "post-20261214-1200",
-    "likes": 23,
+    "likes": 24,
     "comments": 0,
     "reach": 0,
     "shares_fb": 0,
     "impressions_ig": 0,
     "ig": {
-      "likes": 23,
+      "likes": 24,
       "timestamp": "2026-12-14T07:52:12+0000",
       "media_type": "IMAGE"
     },
@@ -1584,13 +1597,13 @@
   },
   {
     "post_id": "rescue-buddy-check-20261210",
-    "likes": 39,
+    "likes": 40,
     "comments": 2,
     "reach": 0,
     "shares_fb": 0,
     "impressions_ig": 0,
     "ig": {
-      "likes": 37,
+      "likes": 38,
       "comments": 2,
       "timestamp": "2026-12-13T17:21:08+0000",
       "media_type": "IMAGE"
