@@ -282,6 +282,29 @@
     }
   },
   {
+    "post_id": "manutenzione-diving-20261221",
+    "likes": 0,
+    "comments": 0,
+    "reach": 0,
+    "shares_fb": 0,
+    "impressions_ig": 0,
+    "ig": {
+      "timestamp": "2026-12-21T13:55:03+0000",
+      "media_type": "CAROUSEL_ALBUM"
+    },
+    "fb": null
+  },
+  {
+    "post_id": "manutenzione-diving-fb-20261221",
+    "likes": 0,
+    "comments": 0,
+    "reach": 0,
+    "shares_fb": 0,
+    "impressions_ig": 0,
+    "ig": null,
+    "fb": {}
+  },
+  {
     "post_id": "owd-allieva-20261022",
     "likes": 22,
     "comments": 1,
