@@ -1841,5 +1841,21 @@
     ],
     "approved": true,
     "note": "Post multi-foto Facebook manutenzione fine stagione 2026 — 6 foto (senza video, FB multi-foto non supporta mix)"
+  },
+  {
+    "id": "auguri-natale-20261224",
+    "num": 125,
+    "when": "2026-12-24T17:30",
+    "caption": "Auguri di buone Feste dallo Staff di Nautica Treviso 🎄🤿\n\nChe sia un Natale pieno di mare, amici e nuove avventure.\nCi vediamo sott'acqua nel 2027 💙\n\n#NauticaTreviso #NauticaTrevisoDiving #BuonNatale #BuoneFeste #MerryChristmas #Natale2026 #DivingFamily #ScubaDiving #SubacqueaLife #DivingCommunity #AuguriDiNatale",
+    "media": "media/auguri-natale-20261224.mp4",
+    "type": "video",
+    "platforms": [
+      "instagram",
+      "facebook"
+    ],
+    "approved": true,
+    "originalFile": "buon natale_2026.mp4",
+    "driveId": "1IOUbzs-macM1kuQEPIeZKdKj90F-31r_",
+    "note": "Reel auguri di Natale 2026 — video caricato dal cliente nella cartella Drive AUGURI"
   }
 ]
