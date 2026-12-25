@@ -1,13 +1,23 @@
 [
   {
+    "post_id": "auguri-natale-20261225",
+    "likes": 0,
+    "comments": 0,
+    "reach": 0,
+    "shares_fb": 0,
+    "impressions_ig": 0,
+    "ig": null,
+    "fb": {}
+  },
+  {
     "post_id": "auguri-reel-20261224",
-    "likes": 18,
+    "likes": 19,
     "comments": 0,
     "reach": 0,
     "shares_fb": 0,
     "impressions_ig": 0,
     "ig": {
-      "likes": 18,
+      "likes": 19,
       "timestamp": "2026-12-24T16:56:47+0000",
       "media_type": "VIDEO"
     },

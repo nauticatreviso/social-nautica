@@ -588,5 +588,11 @@
     "status": "pubblicato",
     "media_id": "17987281872132873",
     "alle": "2026-12-24T17:55:30.007291+01:00"
+  },
+  "auguri-natale-20261225": {
+    "status": "errore",
+    "errore": "HTTP 400 su /17841404468831152/media: {\"error\":{\"message\":\"Only photo or video can be accepted as media type.\",\"code\":9004,\"type\":\"OAuthException\",\"error_subcode\":2207052,\"is_transient\":false,\"error_user_msg\":\"Non è stato possibile recuperare il contenuto multimediale da questo URI: https://raw.githubusercontent.com/nauticatreviso/social-nautica/main/media/auguri-natale-20261225.jpg.Per maggiori informazioni, consulta la sezione relativa alle limitazioni nel nostro documento per gli sviluppatori",
+    "tentativi": 1,
+    "ultimo_tentativo": "2026-12-25T07:59:33.585653+01:00"
   }
 }
