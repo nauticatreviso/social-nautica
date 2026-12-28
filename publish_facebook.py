@@ -94,6 +94,12 @@ def resolve_carousel_media(post):
     return files
 
 
+def fb_caption(post):
+    """Restituisce la caption per Facebook: usa caption_facebook se presente,
+    altrimenti cade su caption standard."""
+    return post.get("caption_facebook") or post["caption"]
+
+
 def publish_multi_photo(post, token, page_id):
     """Pubblica un post Facebook con piu' foto (carosello)."""
     media_list = resolve_carousel_media(post)
@@ -111,7 +117,7 @@ def publish_multi_photo(post, token, page_id):
         print(f"  [FB MULTI] foto {photo_id} caricata")
 
     # 2. Crea il post con tutte le foto allegate
-    params = {"message": post["caption"], "access_token": token}
+    params = {"message": fb_caption(post), "access_token": token}
     for i, pid in enumerate(photo_ids):
         params[f"attached_media[{i}]"] = json.dumps({"media_fbid": pid})
     res = api_post("graph.facebook.com", f"{page_id}/feed", params)
@@ -126,12 +132,13 @@ def publish(post, token, page_id):
         return publish_multi_photo(post, token, page_id)
 
     url = media_url(post["media"])
+    caption = fb_caption(post)
     if post_type == "video":
         res = api_post("graph-video.facebook.com", f"{page_id}/videos",
-                       {"file_url": url, "description": post["caption"], "access_token": token})
+                       {"file_url": url, "description": caption, "access_token": token})
     else:
         res = api_post("graph.facebook.com", f"{page_id}/photos",
-                       {"url": url, "message": post["caption"], "published": "true", "access_token": token})
+                       {"url": url, "message": caption, "published": "true", "access_token": token})
     return res.get("post_id") or res["id"]
 
 
