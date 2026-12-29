@@ -26,7 +26,7 @@ import argparse
 import json
 import os
 import sys
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote, urlencode
@@ -236,6 +236,8 @@ def main():
                 fb_id = publish(post, token, page_id)
                 state[pid] = {"status": "pubblicato", "post_id": fb_id, "alle": now.isoformat()}
                 print(f"[{pid}] PUBBLICATO su Facebook (id {fb_id})")
+                print(f"[{pid}] FUSO FB: programmato {when.isoformat()} (Europe/Rome) = "
+                      f"{when.astimezone(timezone.utc).isoformat()} (UTC) | effettivo {now.isoformat()}")
             except Exception as e:
                 errors += 1
                 retry_count += 1
@@ -260,6 +262,32 @@ def main():
 
     if not args.dry_run:
         STATE_FILE.write_text(json.dumps(state, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    # Verifica fuso: confronta l'orario effettivo IG vs FB per lo stesso post.
+    # Solo lettura, solo log. Controlla le pubblicazioni dell'ultima ora per evitare log ripetuti.
+    ig_state = load(Path(os.environ.get("IG_STATE_FILE", "published.json")), {})
+    for post in posts:
+        pid = post["id"]
+        fb = state.get(pid, {})
+        ig = ig_state.get(pid, {})
+        if fb.get("status") != "pubblicato" or ig.get("status") != "pubblicato":
+            continue
+        if not (fb.get("alle") and ig.get("alle")):
+            continue
+        try:
+            fb_alle = datetime.fromisoformat(fb["alle"])
+            ig_alle = datetime.fromisoformat(ig["alle"])
+        except ValueError:
+            continue
+        if now - fb_alle > timedelta(hours=1):
+            continue  # solo pubblicazioni recenti
+        delta = abs((fb_alle - ig_alle).total_seconds())
+        if delta > 15 * 60:
+            print(f"[{pid}] ERRORE FUSO: IG {ig['alle']} vs FB {fb['alle']} "
+                  f"differenza {delta/60:.1f} min (>15)", file=sys.stderr)
+        else:
+            print(f"[{pid}] FUSO OK: IG e FB pubblicati a {delta:.0f}s di distanza")
+
     sys.exit(1 if errors else 0)
 
 

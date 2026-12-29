@@ -22,7 +22,7 @@ import json
 import os
 import sys
 import time
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote, urlencode
@@ -267,6 +267,8 @@ def main():
                 media_id = publish(post, token, uid)
                 state[pid] = {"status": "pubblicato", "media_id": media_id, "alle": now.isoformat()}
                 print(f"[{pid}] PUBBLICATO (media {media_id})")
+                print(f"[{pid}] FUSO IG: programmato {when.isoformat()} (Europe/Rome) = "
+                      f"{when.astimezone(timezone.utc).isoformat()} (UTC) | effettivo {now.isoformat()}")
             except Exception as e:
                 errors += 1
                 retry_count += 1
