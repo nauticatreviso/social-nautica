@@ -1,18 +1,18 @@
 [
   {
     "post_id": "auguri-capodanno-20270101",
-    "likes": 10,
+    "likes": 21,
     "comments": 0,
     "reach": 0,
     "shares_fb": 1,
     "impressions_ig": 0,
     "ig": {
-      "likes": 8,
+      "likes": 15,
       "timestamp": "2027-01-01T00:53:50+0000",
       "media_type": "IMAGE"
     },
     "fb": {
-      "likes": 2,
+      "likes": 6,
       "shares": 1
     }
   },
@@ -228,13 +228,13 @@
   },
   {
     "post_id": "bunaken-estate2027-20261226",
-    "likes": 38,
+    "likes": 39,
     "comments": 0,
     "reach": 0,
     "shares_fb": 0,
     "impressions_ig": 0,
     "ig": {
-      "likes": 38,
+      "likes": 39,
       "timestamp": "2026-12-26T13:53:27+0000",
       "media_type": "VIDEO"
     },
